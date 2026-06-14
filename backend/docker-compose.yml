@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pci_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: pci_user
+      POSTGRES_PASSWORD: pci_secret
+      POSTGRES_DB: pci_compliance
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pci_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@pci.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+volumes:
+  postgres_data:
